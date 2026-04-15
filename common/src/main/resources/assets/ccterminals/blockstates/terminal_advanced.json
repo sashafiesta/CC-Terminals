@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,state=on": {"model": "ccterminals:block/terminal_advanced_on", "y": 0},
+    "facing=east,state=on": {"model": "ccterminals:block/terminal_advanced_on", "y": 90},
+    "facing=south,state=on": {"model": "ccterminals:block/terminal_advanced_on", "y": 180},
+    "facing=west,state=on": {"model": "ccterminals:block/terminal_advanced_on", "y": 270},
+    "facing=north,state=blinking": {"model": "ccterminals:block/terminal_advanced_blinking", "y": 0},
+    "facing=east,state=blinking": {"model": "ccterminals:block/terminal_advanced_blinking", "y": 90},
+    "facing=south,state=blinking": {"model": "ccterminals:block/terminal_advanced_blinking", "y": 180},
+    "facing=west,state=blinking": {"model": "ccterminals:block/terminal_advanced_blinking", "y": 270}
+  }
+}

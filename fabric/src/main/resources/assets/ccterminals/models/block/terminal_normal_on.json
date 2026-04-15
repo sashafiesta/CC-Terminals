@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "ccterminals:block/terminal_normal_front",
+    "side": "ccterminals:block/terminal_normal_side",
+    "top": "ccterminals:block/terminal_normal_top"
+  }
+}

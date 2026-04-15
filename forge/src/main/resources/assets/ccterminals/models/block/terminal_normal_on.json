@@ -1,0 +1,9 @@
+{
+  "parent": "computercraft:block/computer_on",
+  "textures": {
+    "cursor": "ccterminals:block/terminal_on",
+    "front": "ccterminals:block/terminal_normal_front",
+    "side": "ccterminals:block/terminal_normal_side",
+    "top": "ccterminals:block/terminal_normal_top"
+  }
+}

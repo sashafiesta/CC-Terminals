@@ -1,0 +1,6 @@
+terminal will connect to an attached Terminal peripheral, and run a program on its display.
+Type "help terminals" for help using terminals as peripherals in lua programs.
+
+ex:
+"terminal left hello" will run the "hello" program on the terminal to the left of the computer.
+"terminal right edit foo" will run the edit program on the right terminal, editing the file "foo".

@@ -1,0 +1,71 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.95'
+}
+
+def mcVersion = property('mcVersion')
+def modVer = property('modVersion')
+def ccVersion = '1.117.1'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    maven { url = 'https://maven.squiddev.cc' }
+    maven { url = 'https://maven.parchmentmc.org' }
+}
+
+neoForge {
+    version = '21.1.9'
+
+    parchment {
+        minecraftVersion = '1.21'
+        mappingsVersion = '2024.07.28'
+    }
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        ccterminals {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+sourceSets {
+    main {
+        java.srcDir rootProject.file('common/src/main/java')
+        resources.srcDir rootProject.file('common/src/main/resources')
+        java.srcDir rootProject.file('common/src/client/java')
+    }
+}
+
+dependencies {
+    implementation "cc.tweaked:cc-tweaked-1.21.1-forge:${ccVersion}"
+    compileOnly "cc.tweaked:cc-tweaked-1.21.1-core:${ccVersion}"
+
+    // CC:Graphics - optional compile-time dependency
+    compileOnly fileTree(dir: '../libs', include: '*.jar')
+}
+
+base {
+    archivesName = "ccterminals-${mcVersion}-forge"
+}
+
+version = modVer
+
+processResources {
+    inputs.property 'version', modVer
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: modVer
+    }
+}

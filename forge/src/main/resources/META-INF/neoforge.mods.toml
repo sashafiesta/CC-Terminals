@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "ccterminals"
+version = "${version}"
+displayName = "CC: Terminals"
+authors = "sashafiesta"
+description = "Terminal peripheral blocks for CC:Tweaked"
+
+[[dependencies.ccterminals]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,21.2)"
+
+[[dependencies.ccterminals]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+
+[[dependencies.ccterminals]]
+modId = "computercraft"
+type = "required"
+versionRange = "[1.117.0,)"
+ordering = "AFTER"
+
+[[dependencies.ccterminals]]
+modId = "ccgraphics"
+type = "optional"
+versionRange = "[0.1.4,)"
+ordering = "AFTER"
