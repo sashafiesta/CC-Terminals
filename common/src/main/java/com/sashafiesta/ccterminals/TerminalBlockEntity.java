@@ -1,5 +1,6 @@
 package com.sashafiesta.ccterminals;
 
+import com.sashafiesta.ccterminals.compat.GraphicsCompat;
 import com.sashafiesta.ccterminals.network.InputType;
 import com.sashafiesta.ccterminals.network.TerminalStatePacket;
 import dan200.computercraft.shared.ModRegistry;
@@ -66,6 +67,10 @@ public class TerminalBlockEntity extends BlockEntity implements MenuProvider {
         termHeight = height;
         terminal = new NetworkedTerminal(termWidth, termHeight, colour, () -> terminalChanged.set(true));
         terminalChanged.set(true);
+        // The size is persisted too, and a resize can happen outside serverTick - notably
+        // when the block is placed from an item carrying a terminal_size component.
+        // setChanged() is a no-op while level is null, so the loadAdditional call is free.
+        setChanged();
     }
 
     public TerminalPeripheral peripheral() {
@@ -88,13 +93,31 @@ public class TerminalBlockEntity extends BlockEntity implements MenuProvider {
     public void serverTick() {
         viewers.removeIf(p -> p.hasDisconnected() || !(p.containerMenu instanceof TerminalMenu));
 
-        if (terminalChanged.getAndSet(false) && !viewers.isEmpty()) {
-            var state = TerminalState.create(terminal);
-            if (state != null) {
-                for (var viewer : viewers) {
-                    if (viewer.containerMenu instanceof TerminalMenu menu) {
-                        var p = new TerminalStatePacket(menu.containerId, state);
-                        CCTerminals.sendToPlayer.accept(viewer, p);
+        if (terminalChanged.getAndSet(false)) {
+            // saveAdditional persists the terminal, so a content change has to dirty the
+            // chunk: ChunkMap.save early-returns on a chunk that is not marked unsaved, and
+            // an unload then drops this block entity and re-reads the stale NBT on re-entry.
+            // The change callback fires from the Lua ComputerThread and setChanged() touches
+            // the level, so the flag is only ever consumed here, on the server thread. Doing
+            // it per change rather than per tick keeps the dirty-tracking optimisation.
+            setChanged();
+
+            if (!viewers.isEmpty()) {
+                // Marked as a broadcast so CC: Graphics, if present, diff-encodes and
+                // rate-limits this frame instead of treating it as a viewer joining.
+                TerminalState state;
+                GraphicsCompat.beginBroadcast();
+                try {
+                    state = TerminalState.create(terminal);
+                } finally {
+                    GraphicsCompat.endBroadcast();
+                }
+                if (state != null) {
+                    for (var viewer : viewers) {
+                        if (viewer.containerMenu instanceof TerminalMenu menu) {
+                            var p = new TerminalStatePacket(menu.containerId, state);
+                            CCTerminals.sendToPlayer.accept(viewer, p);
+                        }
                     }
                 }
             }

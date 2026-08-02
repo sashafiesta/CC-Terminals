@@ -28,5 +28,11 @@ ordering = "AFTER"
 [[dependencies.ccterminals]]
 modId = "ccgraphics"
 type = "optional"
-versionRange = "[0.1.4,)"
+versionRange = "[0.2.1,)"
 ordering = "AFTER"
+
+[[dependencies.ccterminals]]
+modId = "ccgraphics"
+type = "incompatible"
+versionRange = "(,0.2.1)"
+side = "BOTH"
